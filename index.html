@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BankApplication Test Report | Safeera Saleem</title>
+<meta name="description" content="Results of a 25-case JUnit 4 test suite run against BankApplication: 18 passed, 7 failed, 7 defects found. Software Quality Engineering project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14202e;--mute:#5b6677;--paper:#f6f8fb;--white:#fff;--rule:#d8dee8;--pass:#0e7a56;--passbg:#e4f3ec;--fail:#c4332b;--failbg:#fbe9e7;--warn:#9a6200;--warnbg:#fdf1d8;--blue:#274a8f;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.bar{position:sticky;top:0;z-index:5;background:rgba(246,248,251,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:56px}
+.bar b{font-weight:600;white-space:nowrap}
+.bar nav{display:flex;gap:20px;overflow-x:auto;font-size:14px}
+.bar nav a{color:var(--mute);text-decoration:none;white-space:nowrap}
+.bar nav a:hover{color:var(--ink)}
+section{padding:64px 0;border-top:1px solid var(--rule);scroll-margin-top:56px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0 0 20px;font-weight:600}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;font-weight:600}
+h3{font-size:17px;margin:0 0 6px;font-weight:600}
+.sub{color:var(--mute);max-width:62ch;margin:0 0 32px}
+.hero{padding:56px 0 64px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.lede{font-size:19px;max-width:46ch;margin:0 0 24px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin:0 0 24px;padding:16px 0;border-block:1px solid var(--rule)}
+.stats div{min-width:84px}
+.stats dt{font-size:13px;color:var(--mute)}
+.stats dd{margin:0;font-size:30px;font-weight:600;line-height:1.2}
+.stats .p{color:var(--pass)}.stats .f{color:var(--fail)}
+.meta{font-size:14px;color:var(--mute);max-width:56ch;margin:0 0 16px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:9px 16px;border:1px solid var(--ink);border-radius:4px;text-decoration:none;color:var(--ink);font-weight:500;font-size:14px}
+.btn.main{background:var(--ink);color:#fff}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.cell{aspect-ratio:1;border:0;border-radius:3px;color:#fff;font:500 12px var(--mono);cursor:pointer;background:var(--pass)}
+.cell.fail{background:repeating-linear-gradient(135deg,#c4332b 0 7px,#a32820 7px 14px)}
+.cell[aria-pressed=true],.cell:focus-visible{outline:none;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-bottom:16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--pass);vertical-align:-1px;margin-right:6px}
+.legend i.f{background:repeating-linear-gradient(135deg,#c4332b 0 4px,#a32820 4px 8px)}
+.panel{background:var(--white);border:1px solid var(--rule);border-radius:6px;padding:18px 20px;min-height:230px}
+.panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.panel dl,.defect dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:6px 14px;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+code,.m{font-family:var(--mono);font-size:.88em}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.tag.pass,.tag.Low{background:var(--passbg);color:var(--pass)}
+.tag.fail,.tag.High{background:var(--failbg);color:var(--fail)}
+.tag.Medium{background:var(--warnbg);color:var(--warn)}
+.charts{display:grid;grid-template-columns:220px 1fr 1fr;gap:40px;align-items:start;margin-bottom:40px}
+.donut{width:100%;max-width:200px}
+.bars h3{margin-bottom:14px}
+.row{margin-bottom:14px;font-size:14px}
+.row .l{display:flex;justify-content:space-between;margin-bottom:4px}
+.track{height:12px;border-radius:2px;background:var(--failbg);overflow:hidden}
+.track i{display:block;height:100%;background:var(--pass)}
+.track.n i{background:var(--blue)}.track.n{background:#e3e9f5}
+.finds{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin:0;padding:0;list-style:none}
+.finds li{padding-left:14px;border-left:3px solid var(--rule);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.tools button,.tools input{font:14px var(--sans);padding:7px 14px;border:1px solid var(--rule);background:var(--white);border-radius:4px;color:var(--ink)}
+.tools button{cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tools input{margin-left:auto;min-width:200px}
+.scroll{overflow-x:auto;background:var(--white);border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:860px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;background:#eef2f8;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+tr.fail td:first-child{box-shadow:inset 3px 0 var(--fail)}
+.defect{background:var(--white);border:1px solid var(--rule);border-radius:6px;margin-bottom:10px}
+.defect summary{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none}
+.defect summary::-webkit-details-marker{display:none}
+.defect summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.defect[open] summary{border-bottom:1px solid var(--rule)}
+.defect .loc{display:block;color:var(--mute);font:13px var(--mono)}
+.defect dl{padding:16px 18px;grid-template-columns:110px 1fr}
+.defect pre{margin:0;padding:8px 10px;background:#eef2f8;border-radius:4px;font:13px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.tech{border-top:1px solid var(--rule);padding:14px 0;display:grid;grid-template-columns:200px 1fr;gap:6px 24px;font-size:15px}
+.tech:last-of-type{border-bottom:1px solid var(--rule)}
+.tech b{font-weight:600}.tech small{display:block;color:var(--mute);margin-top:4px;font:13px var(--mono)}
+.loc-row{display:grid;grid-template-columns:130px 1fr 40px;gap:12px;align-items:center;font-size:14px;margin-bottom:8px}
+.loc-row .track{background:#e3e9f5}
+ol.recs{margin:0;padding-left:22px}ol.recs li{margin-bottom:10px}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin-bottom:8px}
+footer{border-top:1px solid var(--rule);padding:32px 0 48px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero,.two,.finds{grid-template-columns:1fr}.charts{grid-template-columns:1fr}.tech{grid-template-columns:1fr}.bar nav{display:none}.defect summary{grid-template-columns:60px 1fr}.defect summary .tag{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><b>BankApplication test report</b>
+<nav><a href="#results">Results</a><a href="#cases">Test cases</a><a href="#defects">Defects</a><a href="#approach">Approach</a><a href="#application">Application</a><a href="#next">Next steps</a></nav></div></header>
+
+<main>
+<div class="wrap hero">
+<div>
+<h1>25 tests ran against a banking app. Seven found real defects.</h1>
+<p class="lede">A JUnit 4 suite was run on BankApplication, an open source Java console app. Deposits, lookups, deletion and balance statistics work. Boundary values, input validation, file loading and funds transfer do not.</p>
+<dl class="stats">
+<div><dt>Test cases</dt><dd>25</dd></div><div><dt>Passed</dt><dd class="p">18</dd></div><div><dt>Failed</dt><dd class="f">7</dd></div><div><dt>Pass rate</dt><dd>72%</dd></div>
+</dl>
+<p class="meta">Prepared by Safeera Saleem (roll number 242289, BSSE F 24 A) for Software Quality Engineering, Department of Creative Technologies. Submitted to Dr. Maria Kanwal, December 2026.</p>
+<div class="btns"><a class="btn main" href="#defects">See the 7 defects</a><a class="btn" href="Safeera_Saleem_242289_SQE_Project_Report.docx">Download full report</a><a class="btn" href="https://github.com/jay4kelly/BankApplication">Tested application</a></div>
+</div>
+<div>
+<div class="grid" id="grid" role="group" aria-label="Result of each test case. Select one to see details."></div>
+<div class="legend"><span><i></i>Passed</span><span><i class="f"></i>Failed</span></div>
+<div class="panel" id="panel" aria-live="polite"></div>
+</div>
+</div>
+
+<section id="results"><div class="wrap">
+<h2>Results</h2>
+<p class="sub">Every test ended in a pass or an assertion failure. There were no errors and no skipped tests. Maven reports BUILD FAILURE, which is expected when a suite finds defects.</p>
+<div class="charts">
+<div><svg class="donut" viewBox="0 0 42 42" role="img" aria-label="72 percent of tests passed, 28 percent failed"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#c4332b" stroke-width="6"/><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#0e7a56" stroke-width="6" stroke-dasharray="72 28" transform="rotate(-90 21 21)"/><text x="21" y="22.5" text-anchor="middle" font-size="8" font-weight="600" fill="#14202e">72%</text><text x="21" y="28" text-anchor="middle" font-size="3" fill="#5b6677">18 of 25 passed</text></svg></div>
+<div class="bars"><h3>Pass rate by class</h3><div id="byClass"></div></div>
+<div class="bars"><h3>Pass rate by scenario type</h3><div id="byType"></div></div>
+</div>
+<ul class="finds">
+<li><b>Normal behaviour is sound.</b> 11 of 12 normal scenarios passed, including deposit, account numbering, lookup, deletion and statistics.</li>
+<li><b>Boundary handling is the weakest area.</b> All 3 boundary tests failed, so boundary value analysis earned its place.</li>
+<li><b>Validation is incomplete.</b> 3 of 10 invalid-input tests failed: negative opening balance, malformed email and negative transfer amount.</li>
+<li><b>BankAccount is the riskiest class.</b> It has the lowest pass rate (63.6%) and holds the money-handling logic. Loading saved accounts from a file is broken.</li>
+</ul>
+</div></section>
+
+<section id="cases"><div class="wrap">
+<h2>Test cases</h2>
+<p class="sub">All 25 cases with expected and actual results: 12 normal, 10 invalid and 3 boundary scenarios.</p>
+<div class="tools" id="tools"><button data-f="all" aria-pressed="true">All 25</button><button data-f="pass" aria-pressed="false">Passed 18</button><button data-f="fail" aria-pressed="false">Failed 7</button><input id="q" type="search" placeholder="Search test cases" aria-label="Search test cases"></div>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Feature tested</th><th>Type and technique</th><th>Input</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></section>
+
+<section id="defects"><div class="wrap">
+<h2>Defects</h2>
+<p class="sub">Each failed test maps to one defect in the application code, none in the tests. Three are High severity (money handling or data integrity), two Medium and two Low. All are open. Select a defect for cause and fix.</p>
+<div id="defs"></div>
+<h3 style="margin-top:32px">Other risks found while reading the code</h3>
+<ul class="plain"><li>The account list in <code>Bank</code> is static, so creating a new Bank replaces the accounts of every existing one.</li><li>Saving and the console app use a hard coded Windows path, so they fail on other computers.</li><li><code>deleteAccount</code> removes items while iterating by index, which can skip an element.</li><li>The amount withdrawn is never reset, so the limit behaves as a lifetime limit.</li></ul>
+</div></section>
+
+<section id="approach"><div class="wrap">
+<h2>Approach</h2>
+<p class="sub">Unit level functional testing of Person, BankAccount and Bank, including the transfer path. JUnit 4.12 ran through Maven in Apache NetBeans (Test action on the project). Selenium, Postman and JMeter do not apply because the app has no web interface, API or server.</p>
+<div class="tech"><div><b>Equivalence partitioning</b></div><div>Amounts split into negative, zero and positive. Gender into valid and invalid letters. Account numbers into existing and missing.<small>TC01-03, 05, 06, 10-17, 19, 21-23, 25</small></div></div>
+<div class="tech"><div><b>Boundary value analysis</b></div><div>A withdrawal equal to the limit, a zero withdrawal, and statistics on an empty bank.<small>TC04, 07, 18</small></div></div>
+<div class="tech"><div><b>Decision table testing</b></div><div>The withdrawal rule combines four conditions: positive amount, enough balance, within limit, cumulative limit.<small>TC03-08</small></div></div>
+<div class="tech"><div><b>Error guessing</b></div><div>Likely weak points: negative opening balance, negative transfer, malformed email, file loading.<small>TC09, 20, 24</small></div></div>
+<p class="sub" style="margin-top:20px">Out of scope: the interactive console menu and file saving, which depend on console input and a fixed Windows path.</p>
+</div></section>
+
+<section id="application"><div class="wrap two">
+<div>
+<h2>Application under test</h2>
+<p class="sub">BankApplication by jay4kelly simulates a small bank: accounts, deposits, withdrawals with a limit, account holders, balance statistics and transfers to another bank.</p>
+<dl style="display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14px;margin:0"><dt>Language</dt><dd>Java with Apache Maven</dd><dt>Size</dt><dd>Six classes, about 960 lines</dd><dt>Test tools</dt><dd>JUnit 4.12, Mockito 3.2.0, Hamcrest 1.3, PowerMock 2.0.4</dd><dt>Source</dt><dd><a href="https://github.com/jay4kelly/BankApplication">github.com/jay4kelly/BankApplication</a></dd></dl>
+</div>
+<div><h3 style="margin-bottom:14px">Lines of code per class</h3><div id="loc"></div></div>
+</div></section>
+
+<section id="next"><div class="wrap two">
+<div><h2>Recommendations</h2><ol class="recs">
+<li><b>Fix the seven defects</b>, starting with DEF-03, DEF-04 and DEF-06, then re-run the suite. All 25 cases should then pass.</li>
+<li><b>Add one validation layer</b> for amounts, opening balances and emails.</li>
+<li><b>Define the limit rules</b>: inclusive or not, and whether they reset.</li>
+<li><b>Remove hard coded paths</b> so file handling is testable.</li>
+<li><b>Replace the placeholder transfer service</b> and test it with a Mockito mock.</li>
+<li><b>Make the account list an instance field</b> so tests stay independent.</li>
+<li><b>Extend and automate testing</b>: console and saving tests, JaCoCo coverage, and <code>mvn test</code> on every commit.</li></ol></div>
+<div><h2>Limitations</h2><ul class="plain">
+<li>The console interface and file saving were not tested.</li>
+<li>Only unit level functional testing was done. Performance, security and usability were not evaluated.</li>
+<li>Transfers were tested only against the placeholder ACH service, so real transfer behaviour is unknown.</li>
+<li>25 passing or failing cases show those scenarios only. They do not prove the app is defect free.</li></ul></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Software Quality Engineering project by Safeera Saleem (242289). Method references: Myers, Sandler and Badgett, <i>The Art of Software Testing</i> (3rd ed., 2011); ISTQB Certified Tester Foundation Level syllabus; <a href="https://junit.org/junit4/">JUnit 4</a>.</div></footer>
+
+<script>
+const T=[
+["TC01","BankAccount.depositMoney","Normal (EP valid)","depositMoney(500)","Balance becomes 1500.0","Balance is 1500.0",1],
+["TC02","BankAccount.depositMoney","Invalid (EP)","depositMoney(-100)","Deposit ignored, balance stays 1000.0","Balance is 1000.0",1],
+["TC03","BankAccount.withdrawMoney","Normal (EP valid)","withdrawMoney(500)","Returns true, balance becomes 4500.0","Returned true, balance is 4500.0",1],
+["TC04","BankAccount.withdrawMoney","Boundary (BVA)","withdrawMoney(760), equal to the limit","Returns true, balance becomes 4240.0","Returned false, withdrawal rejected",0],
+["TC05","BankAccount.withdrawMoney","Invalid (EP)","withdrawMoney(200) on balance 100.0","Returns false, balance stays 100.0","Returned false, balance is 100.0",1],
+["TC06","BankAccount.withdrawMoney","Invalid (EP)","withdrawMoney(-50)","Returns false, balance unchanged","Returned false, balance is 5000.0",1],
+["TC07","BankAccount.withdrawMoney","Boundary (BVA)","withdrawMoney(0)","Returns false (nothing to withdraw)","Returned true, zero withdrawal accepted",0],
+["TC08","BankAccount.withdrawMoney","Decision table","withdrawMoney(500) then withdrawMoney(300)","First true, second false, balance 4500.0","First true, second false, balance 4500.0",1],
+["TC09","BankAccount constructor","Invalid (error guessing)","new BankAccount(-500, 760, date, holder)","Account rejected, or balance not negative","Account created with balance -500.0",0],
+["TC10","BankAccount.loadFromText","Normal (EP valid)","loadFromText(path of a valid file with one record)","Returns 1 (one account loaded)","Returned 0, console printed \"Error reading file\"",0],
+["TC11","BankAccount.setAccountHolder","Invalid (EP)","setAccountHolder(null)","Original holder is kept","Original holder kept",1],
+["TC12","Bank.addAccount","Normal (EP valid)","addAccount(account, 0) on an empty bank","Returns 1, account number set to 1","Returned 1, account number is 1",1],
+["TC13","Bank.addAccount","Normal (EP valid)","addAccount(second account, 0)","Returns 2","Returned 2",1],
+["TC14","Bank.findAccount","Normal (EP valid)","findAccount(1)","Returns the stored account","Returned the stored account",1],
+["TC15","Bank.findAccount","Invalid (EP)","findAccount(99)","Returns null","Returned null",1],
+["TC16","Bank.deleteAccount","Normal (EP valid)","deleteAccount(1), then findAccount(1)","findAccount returns null","Returned null",1],
+["TC17","Bank.getAverageBalance","Normal (EP valid)","getAverageBalance() with 1000.0 and 3000.0","Returns 2000.0","Returned 2000.0",1],
+["TC18","Bank.getAverageBalance","Boundary (BVA)","getAverageBalance() on an empty bank","Returns 0.0","Returned NaN",0],
+["TC19","Bank.getMaximumBalance / getMinimumBalance","Normal (EP valid)","Balances 1000.0, 3000.0, 2000.0","Maximum 3000.0, minimum 1000.0","Maximum 3000.0, minimum 1000.0",1],
+["TC20","Bank.transferAmount","Invalid (error guessing)","transferAmount(1, 100, 200, 2, -100f)","Returns false (negative amount rejected)","Returned true",0],
+["TC21","Person constructor","Normal (EP valid)","Person(\"Ayesha\", 'F', 21, ...)","Name, gender and age are stored","Name Ayesha, gender F, age 21",1],
+["TC22","Person constructor","Invalid (EP)","Person(\"Sam\", 'X', 30, ...) with gender X","Exception is thrown","Exception thrown",1],
+["TC23","Person.setAge","Invalid (EP)","setAge(-5) on a person aged 22","Age stays 22","Age is 22",1],
+["TC24","Person.setEmail","Invalid (error guessing)","setEmail(\"not-an-email\")","Invalid email rejected, old email kept","Email changed to not-an-email",0],
+["TC25","Person(String) constructor","Normal (EP valid)","Person(String) with eight newline separated fields","Name John, age 25, height 170.0","Name John, age 25, height 170.0",1]];
+const D=[
+["DEF-01","TC04","BankAccount.withdrawMoney","Withdrawal equal to the limit is rejected","Medium","withdrawMoney(760) with a limit of 760.0 returns false and the balance stays 5000.0.","A withdrawal equal to the limit should be allowed, because the limit is the maximum permitted amount.","A strict comparison on the single amount and a non-strict one on the cumulative total disagree.","withdrawAmount < withdrawLimit && withdrawAmount + amountWithdrawn <= withdrawLimit","Use <= or drop the strict check, since the cumulative check already covers it."],
+["DEF-02","TC07","BankAccount.withdrawMoney","Zero withdrawal accepted as a transaction","Low","withdrawMoney(0) returns true.","A zero amount is not a real withdrawal and should return false.","The condition accepts any amount greater than or equal to zero.","if (withdrawAmount >= 0 && balance >= withdrawAmount && ...)","Require withdrawAmount > 0. Apply the same rule to depositMoney."],
+["DEF-03","TC09","BankAccount constructor","Negative opening balance accepted","High","new BankAccount(-500, 760, date, holder) creates an account with balance -500.0.","The constructor should reject a negative opening amount.","The opening amount is copied into the balance without a check.","balance = newInitMoneyAmount;","Throw an IllegalArgumentException when the opening amount is below zero."],
+["DEF-04","TC10","BankAccount.loadFromText","Accounts cannot be loaded from a file","High","loadFromText returns 0 for a valid file and prints \"Error reading file\".","A file with one valid record should load one account and return 1.","The loop calls hasNextLine on a scanner that has not been created yet, so a NullPointerException is caught by the general catch block. Accounts are also added to a locally created Bank.","while (fileScanner.hasNextLine()) { fis = new FileInputStream(text); fileScanner = new Scanner(fis);","Create the scanner before the loop, read one record per iteration and add accounts to the caller's bank."],
+["DEF-05","TC18","Bank.getAverageBalance","Average of an empty bank is NaN","Medium","getAverageBalance on a bank with no accounts returns NaN.","An empty bank should return 0.0, or clearly signal that no average exists.","The total (0.0) is divided by the list size (0), and floating point division by zero gives NaN.","averageBalance = total / Accounts.size();","Return 0.0 when the list is empty, before dividing."],
+["DEF-06","TC20","Bank.transferAmount","Transfer always returns true, even for a negative amount","High","transferAmount(1, 100, 200, 2, -100f) returns true.","A negative amount must be rejected and the method must report the real transfer result.","The method ignores the amount and the ACH service result. The service itself is a placeholder that returns false.","service.transferAmount(...); return true;","Validate amount > 0 and return the service result. Implement ACHServiceImpl before release."],
+["DEF-07","TC24","Person.setEmail","Invalid email text is stored","Low","setEmail(\"not-an-email\") replaces the valid email with the invalid text.","Text without a valid email format should be rejected.","The setter assigns the value directly. A TODO at the top of Person.java already notes the missing validation.","this.email = email;","Validate the format with a regular expression and reject invalid values."]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tag=p=>p?'<span class="tag pass">Pass</span>':'<span class="tag fail">Fail</span>';
+// matrix + detail panel
+function show(i){
+  const t=T[i];
+  document.querySelectorAll(".cell").forEach((c,k)=>c.setAttribute("aria-pressed",k===i));
+  $("#panel").innerHTML=`<header><h3 class="m">${t[0]}</h3>${tag(t[6])}</header><dl><dt>Feature</dt><dd>${esc(t[1])}</dd><dt>Type</dt><dd>${esc(t[2])}</dd><dt>Input</dt><dd><code>${esc(t[3])}</code></dd><dt>Expected</dt><dd>${esc(t[4])}</dd><dt>Actual</dt><dd>${esc(t[5])}</dd></dl>`;
+}
+T.forEach((t,i)=>{
+  const b=document.createElement("button");
+  b.className="cell"+(t[6]?"":" fail");b.textContent=t[0].slice(2);
+  b.setAttribute("aria-label",t[0]+(t[6]?" passed":" failed"));b.setAttribute("aria-pressed","false");
+  b.onclick=b.onfocus=()=>show(i);b.onmouseenter=()=>show(i);
+  $("#grid").appendChild(b);
+});
+show(3);
+// bars
+const bar=(n,p,f,cls)=>`<div class="row"><div class="l"><span>${n}</span><span>${p} of ${p+f} passed (${(100*p/(p+f)).toFixed(1)}%)</span></div><div class="track ${cls||""}"><i style="width:${100*p/(p+f)}%"></i></div></div>`;
+$("#byClass").innerHTML=bar("BankAccount",7,4)+bar("Bank",7,2)+bar("Person",4,1);
+$("#byType").innerHTML=bar("Normal",11,1)+bar("Invalid input",7,3)+bar("Boundary",0,3);
+// table + filters
+let flt="all";
+function draw(){
+  const q=$("#q").value.toLowerCase();
+  $("#rows").innerHTML=T.filter(t=>(flt==="all"||(flt==="pass")===!!t[6])&&t.join(" ").toLowerCase().includes(q)).map(t=>`<tr class="${t[6]?"":"fail"}"><td class="m">${t[0]}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td><td><code>${esc(t[3])}</code></td><td>${esc(t[4])}</td><td>${esc(t[5])}</td><td>${tag(t[6])}</td></tr>`).join("")||'<tr><td colspan="7">No test cases match. Clear the search or choose All.</td></tr>';
+}
+document.querySelectorAll("#tools button").forEach(b=>b.onclick=()=>{flt=b.dataset.f;document.querySelectorAll("#tools button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+$("#q").oninput=draw;draw();
+// defects
+$("#defs").innerHTML=D.map(d=>`<details class="defect"><summary><span class="m">${d[0]}</span><span><b>${esc(d[3])}</b><span class="loc">${d[2]} (${d[1]})</span></span><span class="tag ${d[4]}">${d[4]}</span></summary><dl><dt>Actual</dt><dd>${esc(d[5])}</dd><dt>Expected</dt><dd>${esc(d[6])}</dd><dt>Root cause</dt><dd>${esc(d[7])}</dd><dt>Code involved</dt><dd><pre>${esc(d[8])}</pre></dd><dt>Suggested fix</dt><dd>${esc(d[9])}</dd></dl></details>`).join("");
+// lines of code
+$("#loc").innerHTML=[["Person",273],["BankAccount",223],["BankAccountApp",220],["Bank",203],["ACHService",25],["ACHServiceImpl",19]].map(c=>`<div class="loc-row"><span class="m">${c[0]}</span><div class="track n"><i style="width:${c[1]/273*100}%"></i></div><span class="m">${c[1]}</span></div>`).join("");
+</script>
+</body>
+</html>
